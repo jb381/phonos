@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-12
+
+### Changed
+
+- Reduced Docker container idle overhead by invoking `/app/.venv/bin/uvicorn --no-access-log` directly, replacing the 15s Python healthcheck with a 120s `curl` check, and capping container memory at 2 GiB.
+- Added Dependabot, Commitlint, Trivy, Gitleaks, pip-audit, and CodeQL CI workflows.
+
+### Fixed
+
+- Auto-restart transcription worker on timeout instead of leaving the server wedged.
+- Fixed stale queue results, temporary file leaks (including 413 oversized uploads), auth warning, and AudioRecorder retain cycle.
+- Tolerate extra `PHONOS_` environment variables in server `Settings`.
+
 ## [1.5.0] - 2026-05-10 💾
 
 ### Added
